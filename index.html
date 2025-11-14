@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lottie.edX · Animation Revolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            background-color: #030303;
+        }
+        /* body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(54, 51, 65, 0.4), transparent 45%), radial-gradient(circle at 70% 0%, rgba(39, 31, 50, 0.25), transparent 50%), radial-gradient(circle at 50% 80%, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95));
+            z-index: -2;
+        } */
+        
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('bg.png') center/cover no-repeat;
+            mix-blend-mode: luminosity;
+            opacity: 0.8;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.102) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.102) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            -webkit-mask-image: repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px), repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px), radial-gradient(ellipse 80% 80% at 100% 0%, #000 50%, transparent 90%);
+            mask-image: repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px), repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px), radial-gradient(ellipse 80% 80% at 100% 0%, #000 50%, transparent 90%);
+            mask-composite: intersect;
+            -webkit-mask-composite: source-in;
+        }
+        
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 32px 80px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 32px;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 20px;
+        }
+        
+        .brand img {
+            height: 32px;
+            width: auto;
+        }
+        
+        nav {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+        }
+        
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        nav a:hover {
+            color: #fff;
+        }
+        
+        .auth {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .ghost-btn,
+        .primary-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        
+        .ghost-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+        
+        .ghost-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .primary-btn {
+            background: #ffffff;
+            color: #0f0f0f;
+        }
+        
+        .primary-btn:hover {
+            background: #ededed;
+        }
+        
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 60px 0 60px;
+        }
+        
+        .hero h1 {
+            margin: 0;
+            font-weight: 200;
+            font-size: clamp(36px, 6vw, 64px);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .hero-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+        }
+        
+        .hero-highlight svg {
+            width: clamp(40px, 7vw, 68px);
+            height: clamp(40px, 7vw, 68px);
+        }
+        
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.42);
+            font-size: 16px;
+            font-weight: 300;
+        }
+        
+        .cta-video {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 286px;
+            height: 286px;
+            border-radius: 28px;
+            overflow: visible;
+            /* box-shadow: 0 25px 60px rgba(23, 0, 80, 0.55);
+            background: rgba(20, 12, 38, 0.9); */
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            mix-blend-mode: lighten;
+            border-radius: 28px;
+        }
+        
+        .cta-wrap {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-block;
+        }
+        
+        #hoverButton {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 46px;
+            padding: 14px 82px;
+            background: linear-gradient(135deg, #8b3dff, #6f3bff);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 12px rgba(255, 255, 255, 0.18) inset, 0 14px 36px rgba(101, 31, 241, 0.218);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            white-space: nowrap;
+        }
+        /* #hoverButton::before {
+            content: "🐾";
+            font-size: 20px;
+        } */
+        
+        #hoverButton:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 18px rgba(255, 255, 255, 0.116) inset, 0 12px 24px rgba(101, 40, 255, 0.352);
+        }
+        
+        .hover-hint {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translate(24px, -60%);
+            width: clamp(120px, 18vw, 240px);
+            height: auto;
+            pointer-events: none;
+            opacity: 0.95;
+            z-index: 2;
+        }
+        
+        .cta-helper {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.251);
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @media (max-width: 768px) {
+            .page {
+                padding: 24px 20px 60px;
+            }
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            nav {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <div class="brand">
+                <img src="logoo.svg" alt="Lottie.edX logo"> Lottie.edX
+            </div>
+            <nav>
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">FAQ</a>
+            </nav>
+            <div class="auth">
+                <button class="ghost-btn">Log in</button>
+                <button class="primary-btn">Sign Up</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Animation Revolution</h1>
+            <div class="hero-highlight">
+                Quick Edit
+                <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50.8377 9.51916C52.5996 7.75735 53.4804 6.87646 54.4563 6.4552C55.8624 5.84827 57.4563 5.84827 58.8624 6.4552C59.838 6.87646 60.7191 7.75735 62.4807 9.51916C64.2426 11.281 65.1237 12.1619 65.5449 13.1378C66.1518 14.5437 66.1518 16.1377 65.5449 17.5437C65.1237 18.5196 64.2426 19.4005 62.4807 21.1623L47.4162 36.2271C43.7046 39.9387 41.8488 41.7945 39.5244 42.894C37.2 43.9935 34.5882 44.2512 29.3647 44.7666L27 45L27.2333 42.6354C27.7487 37.4118 28.0065 34.8 29.106 32.4756C30.2055 30.1512 32.0613 28.2955 35.7729 24.5839L50.8377 9.51916Z" fill="#8671FF" fill-opacity="0.3" stroke="#8671FF" stroke-width="4.5" stroke-linejoin="round" />
+                    <path d="M18 45H11.25C8.3505 45 6 47.3505 6 50.25C6 53.1495 8.3505 55.5 11.25 55.5H39.75C42.6495 55.5 45 57.8505 45 60.75C45 63.6495 42.6495 66 39.75 66H33" stroke="#8671FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg> + Export
+                <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M39 25.5H40.5V14.0891C40.5 12.9353 41.4354 12 42.5889 12C43.17 12 43.7247 12.2419 44.1198 12.6676L61.9794 31.9008C62.6355 32.6073 63 33.5358 63 34.5C63 35.4642 62.6355 36.3927 61.9794 37.0992L44.1198 56.3325C43.7247 56.7582 43.17 57 42.5889 57C41.4354 57 40.5 56.0646 40.5 54.9111V43.5C23.8366 43.5 14.8406 55.5486 12.576 59.0541C12.2021 59.6328 11.5714 60 10.8825 60C9.84282 60 9 59.1573 9 58.1175V55.5C9 38.9316 22.4314 25.5 39 25.5Z" fill="#4FFFED" fill-opacity="0.3" stroke="#4FFFED" stroke-width="4.5" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <p>Quickly modify the colors of animation layers in JSON files and easily delete unwanted layers. Make animation editing easy and efficient.</p>
+            <div class="cta-video">
+                <div class="video-container">
+                    <video id="hoverVideo" muted preload="auto" playsinline poster="poster.jpg">
+                        <source src="hover-video.mp4.mov" type="video/mp4" />
+                        您的浏览器不支持视频播放。
+                    </video>
+                    <audio id="hoverSound" preload="auto">
+                        <source src="Sound.ogg" type="audio/ogg">
+                    </audio>
+                    <div class="cta-wrap">
+                        <button id="hoverButton">Get Started</button>
+                        <img src="hover%20me.svg" alt="Hover me" class="hover-hint">
+                    </div>
+                </div>
+                <div class="cta-helper">Hover to play · Leave to rewind</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-CwRNqhzyapMI2vlA38nSxrdbidKfnUSsfx8bVsgcuyoIwukSxnl2xe50Tzw9uQWGWpZJYG1ChcxrFAuo0xO+LA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        const video = document.getElementById('hoverVideo');
+        video.playbackRate = 1.25;
+        const hoverBtn = document.getElementById('hoverButton');
+        let reverseTimer = null;
+
+        video.addEventListener('loadeddata', () => {
+            video.currentTime = 0;
+            video.pause();
+        });
+
+        video.addEventListener('ended', () => {
+            video.pause();
+        });
+
+        const sound = document.getElementById('hoverSound');
+        let soundUnlocked = false;
+
+        hoverBtn.addEventListener('mouseenter', () => {
+            clearInterval(reverseTimer);
+            video.currentTime = 0;
+            video.play().catch(err => console.warn('Play error:', err));
+
+            if (sound && soundUnlocked) {
+                try {
+                    sound.currentTime = 0;
+                    sound.volume = 0.9;
+                    sound.play();
+                } catch (err) {
+                    console.warn('Sound play error:', err);
+                }
+            }
+        });
+
+        const tryUnlockSound = () => {
+            if (!sound || soundUnlocked) return;
+            sound.play().then(() => {
+                sound.pause();
+                sound.currentTime = 0;
+                soundUnlocked = true;
+                console.log('Sound unlocked');
+                window.removeEventListener('pointerdown', tryUnlockSound);
+                window.removeEventListener('keydown', tryUnlockSound);
+            }).catch(() => {});
+        };
+        window.addEventListener('pointerdown', tryUnlockSound, {
+            once: false
+        });
+        window.addEventListener('keydown', tryUnlockSound, {
+            once: false
+        });
+
+        // 点击按钮跳转到链接
+        hoverBtn.addEventListener('click', () => {
+            window.open('https://lottieeditorx.cfd/', '_blank');
+        });
+
+        hoverBtn.addEventListener('mouseleave', () => {
+            if (sound) {
+                try {
+                    sound.pause();
+                    sound.currentTime = 0;
+                } catch (e) {}
+            }
+            video.pause();
+            clearInterval(reverseTimer);
+
+            reverseTimer = setInterval(() => {
+                if (video.currentTime <= 0.05) {
+                    clearInterval(reverseTimer);
+                    video.currentTime = 0;
+                } else {
+                    video.currentTime -= 0.033;
+                }
+            }, 33);
+        });
+
+        if (window.gsap) {
+            const tl = gsap.timeline({
+                defaults: {
+                    ease: "power3.out"
+                }
+            });
+            tl.from('header', {
+                    opacity: 0,
+                    y: -40,
+                    duration: 0.8
+                })
+                .from('.hero h1', {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.7
+                }, '-=0.4')
+                .from('.hero-highlight > *', {
+                    opacity: 0,
+                    y: 40,
+                    stagger: 0.1,
+                    duration: 0.6
+                }, '-=0.4')
+                .from('.hero p', {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.6
+                }, '-=0.4')
+                .from('.video-container', {
+                    opacity: 0,
+                    scale: 0.9,
+                    duration: 0.6
+                }, '-=0.3')
+                .from('#hoverButton', {
+                    opacity: 0,
+                    scale: 0.85,
+                    duration: 0.4
+                }, '-=0.4');
+        }
+    </script>
+</body>
+
+</html>
